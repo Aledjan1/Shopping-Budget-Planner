@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Budget Planner</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1>Shopping Budget Planner</h1>
+        <p>Plan your shopping and manage your budget.</p>
+      </header>
+
+      <!-- Budget Settings -->
+      <section class="card">
+        <h2>Shopping Budget</h2>
+
+        <div class="budget-form">
+          <div class="field">
+            <label for="budget-input">Your budget (£)</label>
+            <input
+              type="number"
+              id="budget-input"
+              placeholder="Enter your budget"
+              min="0"
+              step="0.01"
+            />
+          </div>
+
+          <button id="set-budget-btn" class="primary-btn">Set Budget</button>
+        </div>
+      </section>
+
+      <!-- Budget Summary -->
+      <section class="card">
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span>Budget</span>
+            <strong id="budget-amount">£0.00</strong>
+          </div>
+
+          <div class="summary-item">
+            <span>Total cost</span>
+            <strong id="total-cost">£0.00</strong>
+          </div>
+
+          <div class="summary-item remaining">
+            <span>Remaining</span>
+            <strong id="remaining-budget">£0.00</strong>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="budget-progress" class="progress-bar"></div>
+        </div>
+
+        <div class="progress-info">
+          <span id="budget-percentage">0% of budget used</span>
+          <span id="budget-status">No budget set</span>
+        </div>
+      </section>
+
+      <!-- Add Product -->
+      <section class="card">
+        <h2>Add Product</h2>
+
+        <div class="field">
+          <label for="product-name">Product name</label>
+          <input type="text" id="product-name" placeholder="e.g. Milk" />
+        </div>
+
+        <div class="product-form">
+          <div class="field">
+            <label for="product-category">Category</label>
+            <select id="product-category">
+              <option value="">Select category</option>
+              <option value="dairy">Dairy</option>
+              <option value="bakery">Bakery</option>
+              <option value="meat">Meat</option>
+              <option value="fish">Fish</option>
+              <option value="fruit">Fruit</option>
+              <option value="vegetables">Vegetables</option>
+              <option value="drinks">Drinks</option>
+              <option value="household">Household</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="product-quantity">Quantity</label>
+            <input
+              type="number"
+              id="product-quantity"
+              value="1"
+              min="1"
+              step="1"
+            />
+          </div>
+
+          <div class="field">
+            <label for="product-price">Unit price (£)</label>
+            <input
+              type="number"
+              id="product-price"
+              placeholder="0.00"
+              min="0"
+              step="0.01"
+            />
+          </div>
+        </div>
+
+        <p id="error-message" class="error-message" aria-live="polite"></p>
+
+        <button id="add-product-btn" class="primary-btn full-width">
+          + Add Product
+        </button>
+      </section>
+
+      <!-- Shopping List -->
+      <section class="card">
+        <div class="section-header">
+          <h2>Shopping List</h2>
+          <span id="product-count" class="count">0 products</span>
+        </div>
+
+        <!-- Search -->
+        <div class="field">
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search products..."
+            aria-label="Search products"
+          />
+        </div>
+
+        <!-- Filter and Sort -->
+        <div class="filter-grid">
+          <select id="category-filter" aria-label="Filter category">
+            <option value="all">All categories</option>
+            <option value="dairy">Dairy</option>
+            <option value="bakery">Bakery</option>
+            <option value="meat">Meat</option>
+            <option value="fish">Fish</option>
+            <option value="fruit">Fruit</option>
+            <option value="vegetables">Vegetables</option>
+            <option value="drinks">Drinks</option>
+            <option value="household">Household</option>
+            <option value="other">Other</option>
+          </select>
+
+          <select id="sort-select" aria-label="Sort products">
+            <option value="default">Sort by</option>
+            <option value="name-asc">Name: A–Z</option>
+            <option value="name-desc">Name: Z–A</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state">
+          <span class="empty-icon">🛒</span>
+          <h3>Your shopping list is empty</h3>
+          <p>Add your first product to get started.</p>
+        </div>
+
+        <!-- Dynamic Products -->
+        <ul id="product-list" class="product-list"></ul>
+
+        <!-- List Summary -->
+        <div class="list-summary">
+          <span id="total-quantity">0 items</span>
+          <span id="purchased-count">0 purchased</span>
+        </div>
+
+        <div class="action-buttons">
+          <button id="remove-last-btn" class="secondary-btn">
+            Remove Last
+          </button>
+
+          <button id="clear-all-btn" class="danger-btn">Clear All</button>
+        </div>
+      </section>
+
+      <!-- Statistics -->
+      <section class="card">
+        <h2>Shopping Statistics</h2>
+
+        <div class="statistics-grid">
+          <div class="stat-item">
+            <span>Most expensive</span>
+            <strong id="most-expensive">—</strong>
+          </div>
+
+          <div class="stat-item">
+            <span>Cheapest</span>
+            <strong id="cheapest-product">—</strong>
+          </div>
+
+          <div class="stat-item">
+            <span>Average unit price</span>
+            <strong id="average-price">£0.00</strong>
+          </div>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        Shopping Budget Planner · Vanilla JavaScript
+      </footer>
+    </main>
+    <script src="index.js"></script>
+  </body>
+</html>
