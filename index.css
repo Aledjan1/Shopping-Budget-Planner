@@ -1,21 +1,83 @@
 /* =========================
-   1. VARIABLES
+   1. LIGHT THEME VARIABLES
 ========================= */
 
 :root {
   --primary: #16a34a;
   --primary-hover: #15803d;
+  --primary-text: #ffffff;
+
   --background: #f1f5f9;
   --surface: #ffffff;
+  --surface-secondary: #f8fafc;
+  --surface-hover: #f1f5f9;
+
   --text: #1e293b;
   --muted: #64748b;
+  --placeholder: #94a3b8;
   --border: #e2e8f0;
+
   --danger: #dc2626;
+  --danger-background: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-hover: #fee2e2;
+
+  --success-background: #f0fdf4;
+  --success-border: #bbf7d0;
+
+  --progress-background: #e2e8f0;
+  --theme-active-bg: #dcfce7;
+  --theme-active-text: #15803d;
+
+  --input-error-bg: #fff7f7;
+  --focus-shadow: rgba(22, 163, 74, 0.1);
+  --shadow: rgba(0, 0, 0, 0.03);
+
   --radius: 12px;
+
+  color-scheme: light;
 }
 
 /* =========================
-   2. GLOBAL STYLES
+   2. WARM DARK THEME
+========================= */
+
+body.dark {
+  --primary: #a3c78b;
+  --primary-hover: #8fb477;
+  --primary-text: #24211e;
+
+  --background: #24211e;
+  --surface: #332e29;
+  --surface-secondary: #3d3730;
+  --surface-hover: #4b433a;
+
+  --text: #f1e8dc;
+  --muted: #b5a99a;
+  --placeholder: #938779;
+  --border: #4b433a;
+
+  --danger: #e5988e;
+  --danger-background: #49312d;
+  --danger-border: #68443d;
+  --danger-hover: #593b35;
+
+  --success-background: #354032;
+  --success-border: #4e6045;
+
+  --progress-background: #4b433a;
+  --theme-active-bg: #514333;
+  --theme-active-text: #f0c987;
+
+  --input-error-bg: #49312d;
+  --focus-shadow: rgba(163, 199, 139, 0.12);
+  --shadow: rgba(0, 0, 0, 0.12);
+
+  color-scheme: dark;
+}
+
+/* =========================
+   3. GLOBAL STYLES
 ========================= */
 
 * {
@@ -29,6 +91,11 @@ body {
   background: var(--background);
   color: var(--text);
   line-height: 1.5;
+  min-height: 100vh;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
 }
 
 button,
@@ -39,9 +106,11 @@ select {
 
 button {
   cursor: pointer;
+
   transition:
     background 0.2s,
-    border-color 0.2s;
+    border-color 0.2s,
+    color 0.2s;
 }
 
 button:disabled {
@@ -49,8 +118,13 @@ button:disabled {
   cursor: not-allowed;
 }
 
+button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
 /* =========================
-   3. APPLICATION LAYOUT
+   4. APPLICATION LAYOUT
 ========================= */
 
 .app {
@@ -60,7 +134,17 @@ button:disabled {
 }
 
 .app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
   margin-bottom: 25px;
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .app-header h1 {
@@ -78,7 +162,11 @@ button:disabled {
   border-radius: var(--radius);
   padding: 24px;
   margin-bottom: 20px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 3px 12px var(--shadow);
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .card h2 {
@@ -87,7 +175,45 @@ button:disabled {
 }
 
 /* =========================
-   4. FORM ELEMENTS
+   5. THEME SWITCHER
+========================= */
+
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  flex-shrink: 0;
+}
+
+.theme-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 23px;
+  line-height: 1;
+}
+
+.theme-btn:hover {
+  background: var(--surface-hover);
+}
+
+.theme-btn.active {
+  background: var(--theme-active-bg);
+  color: var(--theme-active-text);
+}
+
+/* =========================
+   6. FORM ELEMENTS
 ========================= */
 
 .field {
@@ -112,16 +238,21 @@ select {
   background: var(--surface);
   color: var(--text);
   outline: none;
+
+  transition:
+    background 0.3s,
+    border-color 0.2s,
+    color 0.3s;
 }
 
 input:focus,
 select:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+  box-shadow: 0 0 0 3px var(--focus-shadow);
 }
 
 input::placeholder {
-  color: #94a3b8;
+  color: var(--placeholder);
 }
 
 .budget-form {
@@ -142,7 +273,7 @@ input::placeholder {
 }
 
 /* =========================
-   5. BUTTONS
+   7. BUTTONS
 ========================= */
 
 .primary-btn,
@@ -156,7 +287,7 @@ input::placeholder {
 
 .primary-btn {
   background: var(--primary);
-  color: white;
+  color: var(--primary-text);
 }
 
 .primary-btn:hover {
@@ -164,23 +295,23 @@ input::placeholder {
 }
 
 .secondary-btn {
-  background: white;
+  background: var(--surface);
   border-color: var(--border);
   color: var(--text);
 }
 
 .secondary-btn:hover {
-  background: #f1f5f9;
+  background: var(--surface-hover);
 }
 
 .danger-btn {
-  background: #fef2f2;
-  border-color: #fecaca;
+  background: var(--danger-background);
+  border-color: var(--danger-border);
   color: var(--danger);
 }
 
 .danger-btn:hover {
-  background: #fee2e2;
+  background: var(--danger-hover);
 }
 
 .full-width {
@@ -188,18 +319,18 @@ input::placeholder {
 }
 
 /* =========================
-   6. BUDGET SUMMARY
+   8. BUDGET SUMMARY
 ========================= */
 
 .summary-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 20px;
 }
 
 .summary-item {
-  background: #f8fafc;
+  background: var(--surface-secondary);
   padding: 18px;
   border-radius: 10px;
   border: 1px solid var(--border);
@@ -214,17 +345,18 @@ input::placeholder {
 
 .summary-item strong {
   font-size: 25px;
+  overflow-wrap: anywhere;
 }
 
 .remaining {
-  background: #f0fdf4;
-  border-color: #bbf7d0;
+  background: var(--success-background);
+  border-color: var(--success-border);
   color: var(--primary);
 }
 
 .progress-track {
   height: 10px;
-  background: #e2e8f0;
+  background: var(--progress-background);
   border-radius: 20px;
   overflow: hidden;
 }
@@ -234,7 +366,10 @@ input::placeholder {
   height: 100%;
   background: var(--primary);
   border-radius: 20px;
-  transition: width 0.3s ease;
+
+  transition:
+    width 0.3s ease,
+    background 0.3s ease;
 }
 
 .progress-info {
@@ -247,7 +382,7 @@ input::placeholder {
 }
 
 /* =========================
-   7. SHOPPING LIST
+   9. SHOPPING LIST
 ========================= */
 
 .section-header {
@@ -264,7 +399,7 @@ input::placeholder {
 .count {
   font-size: 13px;
   color: var(--muted);
-  background: #f1f5f9;
+  background: var(--surface-secondary);
   padding: 5px 12px;
   border-radius: 20px;
 }
@@ -291,6 +426,7 @@ input::placeholder {
 .product-checkbox {
   width: 18px;
   height: 18px;
+  padding: 0;
   flex-shrink: 0;
   accent-color: var(--primary);
   cursor: pointer;
@@ -335,7 +471,7 @@ input::placeholder {
 }
 
 .edit-btn:hover {
-  background: #f1f5f9;
+  background: var(--surface-hover);
 }
 
 .delete-btn {
@@ -343,7 +479,7 @@ input::placeholder {
 }
 
 .delete-btn:hover {
-  background: #fef2f2;
+  background: var(--danger-background);
 }
 
 .purchased .product-name {
@@ -371,7 +507,7 @@ input::placeholder {
 }
 
 /* =========================
-   8. EMPTY STATE
+   10. EMPTY STATE
 ========================= */
 
 .empty-state {
@@ -397,7 +533,7 @@ input::placeholder {
 }
 
 /* =========================
-   9. STATISTICS
+   11. STATISTICS
 ========================= */
 
 .statistics-grid {
@@ -407,7 +543,7 @@ input::placeholder {
 }
 
 .stat-item {
-  background: #f8fafc;
+  background: var(--surface-secondary);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 15px;
@@ -426,7 +562,7 @@ input::placeholder {
 }
 
 /* =========================
-   10. VALIDATION & STATES
+   12. VALIDATION & STATES
 ========================= */
 
 .error-message {
@@ -441,7 +577,7 @@ input::placeholder {
 
 .input-error {
   border-color: var(--danger);
-  background: #fff7f7;
+  background: var(--input-error-bg);
 }
 
 .over-budget {
@@ -457,7 +593,7 @@ input::placeholder {
 }
 
 /* =========================
-   11. FOOTER
+   13. FOOTER
 ========================= */
 
 .app-footer {
@@ -468,13 +604,17 @@ input::placeholder {
 }
 
 /* =========================
-   12. RESPONSIVE DESIGN
+   14. RESPONSIVE DESIGN
 ========================= */
 
 @media (max-width: 600px) {
   .app {
     margin: 20px auto;
     padding: 0 12px;
+  }
+
+  .app-header {
+    flex-wrap: wrap;
   }
 
   .app-header h1 {
@@ -525,5 +665,13 @@ input::placeholder {
 
   .progress-info {
     flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }
