@@ -475,7 +475,17 @@ input::placeholder {
 }
 
 .delete-btn {
-  color: var(--danger);
+  display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--danger-background);
+    color: var(--danger);
+    border: 1px solid var(--danger-border);
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
 }
 
 .delete-btn:hover {

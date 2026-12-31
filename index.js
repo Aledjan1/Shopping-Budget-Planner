@@ -23,8 +23,8 @@ const emptyState = document.querySelector("#empty-state");
 const productList = document.querySelector("#product-list");
 const totalQuantity = document.querySelector("#total-quantity");
 const purchasedCount = document.querySelector("#purchased-count");
-const removeBtn = document.querySelector("#remove-last-btn");
-const clearBtn = document.querySelector("#clear-all-btn");
+const removeLastBtn = document.querySelector("#remove-last-btn");
+const clearAllBtn = document.querySelector("#clear-all-btn");
 const mostExpensive = document.querySelector("#most-expensive");
 const cheapestProduct = document.querySelector("#cheapest-product");
 const averagePrice = document.querySelector("#average-price");
@@ -34,7 +34,7 @@ let budget = 0;
 let products = [];
 
 const themeSwitcher = (isLight) => {
-  body.classList.toggle("dark", isLight);
+  body.classList.toggle("dark", !isLight);
   lightMode.classList.toggle("active", isLight);
   darkMode.classList.toggle("active", !isLight);
 };
@@ -111,10 +111,166 @@ const validateProduct = () => {
   return isValid;
 };
 
+const setBudget = () => {
+  if (!validateBudget()) {
+    return;
+  }
+  const inputBudget = Number(budgetInput.value);
+  budget = inputBudget;
+  budgetAmount.textContent = formatCurrency(budget);
+  remaining();
+  bgProgress();
+};
+
+const addProduct = () => {
+  if (!validateProduct()) {
+    return;
+  }
+  const name = productName.value.trim();
+  const category = productCategory.value;
+  const quantity = Number(productQuantity.value);
+  const price = Number(productPrice.value);
+  const productObject = {
+    name,
+    category,
+    quantity,
+    price,
+    purchased: false,
+  };
+  products.push(productObject);
+  renderProducts();
+  cleanAddProduct();
+  remaining();
+  bgProgress();
+  totalQuantityItems();
+};
+
+const renderProducts = () => {
+  productCount.textContent = `${products.length} products`;
+  productList.textContent = "";
+
+  if (products.length === 0) {
+    emptyState.classList.remove("hidden");
+    return;
+  } else {
+    emptyState.classList.add("hidden");
+  }
+
+  products.forEach((product) => {
+    const item = document.createElement("li");
+    item.classList.add("product-item");
+
+    const info = document.createElement("div");
+    info.classList.add("product-info");
+
+    const name = document.createElement("p");
+    name.classList.add("product-name");
+    name.textContent = product.name;
+
+    const details = document.createElement("p");
+    details.classList.add("product-details");
+    details.textContent = `${product.category} · ${product.quantity} × ${formatCurrency(product.price)}`;
+
+    const total = document.createElement("span");
+    total.classList.add("product-total");
+    total.textContent = formatCurrency(
+      calculateProductTotal(product.quantity, product.price),
+    );
+
+    info.append(name, details);
+    item.append(info, total);
+    productList.append(item);
+  });
+};
+
+const totalQuantityItems = () => {
+  let sum = 0;
+  products.forEach((product) => {
+    sum += product.quantity;
+  });
+  totalQuantity.textContent = `${sum} items`;
+};
+
+const budgetSummary = () => {
+  let sum = 0;
+  products.forEach((product) => {
+    sum += calculateProductTotal(product.quantity, product.price);
+  });
+  totalCost.textContent = formatCurrency(sum);
+  return sum;
+};
+
+const remaining = () => {
+  const total = budgetSummary();
+  const remainingAmount = budget - total;
+  remainingBudget.textContent = formatCurrency(remainingAmount);
+};
+
+const cleanAddProduct = () => {
+  productName.value = "";
+  productCategory.value = "";
+  productQuantity.value = "1";
+  productPrice.value = "";
+};
+
+const bgProgress = () => {
+  if (budget === 0) {
+    budgetPercentage.textContent = "0% of budget used";
+    budgetProgress.style.width = "0%";
+    budgetStatus.textContent = "Set your budget";
+    return;
+  }
+  const cost = budgetSummary();
+  const percentage = (cost * 100) / budget;
+  budgetPercentage.textContent = `${percentage.toFixed(2)}% of budget used`;
+  budgetProgress.style.width = `${percentage}%`;
+
+  if (cost > budget) {
+    budgetProgress.style.width = "100%";
+    budgetProgress.style.background = "red";
+    budgetStatus.textContent = "Over budget";
+  } else {
+    budgetProgress.style.background = "var(--primary)";
+    budgetStatus.textContent = "Within budget";
+  }
+};
+
+const removeLast = () => {
+  products.pop();
+  renderProducts();
+  remaining();
+  bgProgress();
+  totalQuantityItems();
+};
+
+const clearAll = () => {
+  products = [];
+  renderProducts();
+  remaining();
+  bgProgress();
+  totalQuantityItems();
+};
+
 lightMode.addEventListener("click", function () {
-  themeSwitcher(false);
+  themeSwitcher(true);
 });
 
 darkMode.addEventListener("click", function () {
-  themeSwitcher(true);
+  themeSwitcher(false);
+});
+
+setBudgetBtn.addEventListener("click", function () {
+  setBudget();
+});
+
+addBtn.addEventListener("click", function () {
+  addProduct();
+});
+
+removeLastBtn.addEventListener("click", function () {
+  removeLast();
+});
+
+clearAllBtn.addEventListener("click", function () {
+  clearAll();
 });
