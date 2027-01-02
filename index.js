@@ -177,9 +177,26 @@ const renderProducts = () => {
       calculateProductTotal(product.quantity, product.price),
     );
 
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.classList.add("product-checkbox");
+    checkbox.checked = product.purchased;
+    if (product.purchased) {
+        item.classList.add("purchased");
+      }
+
     info.append(name, details);
-    item.append(info, total);
+    item.append(checkbox, info, total);
     productList.append(item);
+
+    checkbox.addEventListener("change", function () {
+        product.purchased = checkbox.checked;
+      if (product.purchased) {
+        item.classList.add("purchased");
+      } else {
+        item.classList.remove("purchased");
+      }
+    });
   });
 };
 
